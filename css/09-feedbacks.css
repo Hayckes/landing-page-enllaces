@@ -10,18 +10,19 @@
   display: flex;
   gap: 20px;
   width: max-content;
-  animation: marquee-scroll 110s linear infinite;
+  --feedback-count: 9;
+  --marquee-duration: 145s;
 }
 
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track,
-.marquee:active .marquee-track {
+.marquee:hover .feedback-card,
+.marquee:focus-within .feedback-card,
+.marquee:active .feedback-card {
   animation-play-state: paused;
 }
 
 @keyframes marquee-scroll {
   to {
-    transform: translateX(calc(-50% - 10px));
+    transform: translateX(calc((-100% - 20px) * var(--feedback-count)));
   }
 }
 
@@ -34,7 +35,7 @@
     mask-image: none;
   }
 
-  .marquee-track {
+  .feedback-card {
     animation: none;
   }
 
@@ -49,6 +50,7 @@
   display: flex;
   align-items: center;
   position: relative;
+  animation: marquee-scroll var(--marquee-duration) linear infinite;
 }
 
 .feedback-author {

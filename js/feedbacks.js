@@ -6,8 +6,8 @@
   if (!config.appsScriptUrl || !track || !window.fetch) return;
 
   var REQUEST_TIMEOUT_MS = 8000;
-  var SECONDS_PER_CARD = 12;
-  var MIN_DURATION_SECONDS = 40;
+  var SECONDS_PER_CARD = 16;
+  var MIN_DURATION_SECONDS = 52;
   var STARS = "★★★★★";
 
   function isSafePhotoUrl(value) {
@@ -61,8 +61,11 @@
 
     track.textContent = "";
     track.appendChild(fragment);
-    track.style.animationDuration =
-      Math.max(MIN_DURATION_SECONDS, feedbacks.length * SECONDS_PER_CARD) + "s";
+    track.style.setProperty("--feedback-count", String(feedbacks.length));
+    track.style.setProperty(
+      "--marquee-duration",
+      Math.max(MIN_DURATION_SECONDS, feedbacks.length * SECONDS_PER_CARD) + "s"
+    );
   }
 
   function isValidFeedback(item) {

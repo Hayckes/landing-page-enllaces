@@ -3,7 +3,7 @@
 Landing page de página única do **Enllaces** (música para casamentos e eventos, Sergipe).
 Site estático: HTML + CSS + JavaScript puro, sem build e sem dependências.
 
-- Site: https://enlace.com.br
+- Site: https://enllaces.com.br
 - Contato: WhatsApp e formulário de orçamento (que também registra o pedido no Apps Script do app Enllaces)
 
 ## Estrutura
@@ -25,7 +25,9 @@ enllaces-landing/
 │   ├── 10-orcamento.css     Formulário e contato
 │   ├── 11-footer.css        Rodapé
 │   ├── 12-utilities.css     Animação de entrada e botão flutuante
-│   └── 13-responsive.css    Ajustes para tablet e celular
+│   ├── 13-responsive.css    Ajustes para tablet e celular
+│   ├── 14-cuidado.css       Nosso cuidado
+│   └── 15-duvidas.css       Perguntas frequentes
 ├── js/                      Um arquivo por comportamento (carregados com defer)
 │   ├── config.js            Configuração: WhatsApp, URL do Apps Script, saudação
 │   ├── whatsapp-links.js    Liga os botões ao WhatsApp
@@ -80,7 +82,7 @@ Depois abra http://localhost:8080.
 
 1. Crie um projeto novo na Vercel apontando para este repositório ou pasta (separado do projeto do app).
 2. Framework Preset: **Other**. Build Command e Output Directory: vazios (a raiz é a pasta do site).
-3. Em *Domains*, adicione `enlace.com.br`.
+3. Em *Domains*, adicione `enllaces.com.br`.
 
 O `vercel.json` já define cache longo para `/assets` e cabeçalhos de segurança.
 
@@ -102,7 +104,7 @@ Título e descrição, `canonical`, Open Graph e Twitter Card, dados estruturado
 
 Depois de publicar:
 
-1. Cadastre o site no Google Search Console e envie `https://enlace.com.br/sitemap.xml`.
+1. Cadastre o site no Google Search Console e envie `https://enllaces.com.br/sitemap.xml`.
 2. Crie ou atualize o Perfil da Empresa no Google com o link do site.
 3. Divulgue o link no Instagram e com parceiros (cerimonialistas, igrejas, espaços).
 

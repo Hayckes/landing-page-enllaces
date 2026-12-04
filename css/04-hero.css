@@ -73,6 +73,7 @@
 
   .hero-stats b {
     font-size: 1.6rem;
+    white-space: nowrap;
   }
 
   .hero-stats span {

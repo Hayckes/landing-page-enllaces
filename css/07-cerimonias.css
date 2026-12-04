@@ -53,14 +53,6 @@
   color: var(--color-blush-strong);
 }
 
-.formation-note {
-  text-align: center;
-  color: var(--color-muted);
-  font-size: .92rem;
-  margin: 26px auto 0;
-  max-width: 640px;
-}
-
 .repertoire {
   margin-top: 64px;
   background: rgba(255, 255, 255, .72);
@@ -96,4 +88,13 @@
   padding: 8px 16px;
   font-size: .92rem;
   font-weight: 500;
+}
+
+.formation-label {
+  text-align: center;
+  font: 600 .74rem var(--font-sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--color-rose-dark);
+  margin: 0 0 18px;
 }
