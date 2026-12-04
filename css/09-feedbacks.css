@@ -4,6 +4,14 @@
   padding: 6px 0 26px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.marquee.is-dragging {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .marquee-track {
@@ -14,10 +22,16 @@
   --marquee-duration: 145s;
 }
 
-.marquee:hover .feedback-card,
 .marquee:focus-within .feedback-card,
-.marquee:active .feedback-card {
+.marquee:active .feedback-card,
+.marquee.is-dragging .feedback-card {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .marquee:hover .feedback-card {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes marquee-scroll {
@@ -33,6 +47,8 @@
     padding: 6px 24px 26px;
     -webkit-mask-image: none;
     mask-image: none;
+    touch-action: auto;
+    cursor: auto;
   }
 
   .feedback-card {
