@@ -1,0 +1,21 @@
+footer {
+  background: #3b2f31;
+  color: #e9dedb;
+  padding: 52px 0 40px;
+  text-align: center;
+}
+
+footer img {
+  height: 46px;
+  margin: 0 auto 14px;
+  filter: invert(1) brightness(1.6);
+}
+
+footer p {
+  margin: 4px 0;
+  font-size: .92rem;
+}
+
+footer a {
+  color: #fff;
+}

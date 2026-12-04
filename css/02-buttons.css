@@ -1,0 +1,50 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-rose);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -14px var(--color-rose-dark);
+  transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+  background: var(--color-rose-dark);
+  transform: translateY(-2px);
+}
+
+.btn.btn-whatsapp {
+  line-height: 1.2;
+  background: var(--color-blush);
+  border: 1.5px solid var(--color-rose);
+  color: var(--color-rose-dark);
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn.btn-whatsapp:hover {
+  background: var(--color-blush-strong);
+  color: var(--color-ink);
+}
+
+.btn.floating-cta.btn-whatsapp {
+  background: var(--color-rose);
+  border-color: var(--color-rose);
+  color: #fff;
+  box-shadow: 0 12px 24px -14px var(--color-rose-dark);
+}
+
+.btn.floating-cta.btn-whatsapp:hover {
+  background: var(--color-rose-dark);
+  color: #fff;
+}

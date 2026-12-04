@@ -1,0 +1,59 @@
+@media (max-width: 900px) {
+  nav ul {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 68px;
+    background: var(--color-blush);
+    flex-direction: column;
+    padding: 18px 24px 24px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(184, 112, 122, .2);
+  }
+
+  nav ul.is-open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .quote-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero {
+    padding: 36px 0 70px;
+  }
+
+  .hero-photos {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .hero-photo-circle {
+    left: -12px;
+  }
+
+  .steps,
+  .formation-cards {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 68px 0;
+  }
+
+  .repertoire {
+    padding: 28px 20px;
+  }
+
+  .about-photo {
+    max-width: 420px;
+  }
+}

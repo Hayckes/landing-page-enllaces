@@ -1,0 +1,99 @@
+.ceremonies {
+  background: transparent;
+}
+
+.formation-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.formation-card {
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: 28px;
+  position: relative;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.formation-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 40px -28px var(--color-rose-dark);
+}
+
+.formation-card .formation-number {
+  font-family: var(--font-serif);
+  color: var(--color-rose);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.formation-card h3 {
+  font-size: 1.5rem;
+  margin: 6px 0 8px;
+}
+
+.formation-card p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: .96rem;
+}
+
+.formation-card.formation-card-extra {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.formation-card.formation-card-extra p {
+  color: #e6d9d6;
+}
+
+.formation-card.formation-card-extra .formation-number {
+  color: var(--color-blush-strong);
+}
+
+.formation-note {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: .92rem;
+  margin: 26px auto 0;
+  max-width: 640px;
+}
+
+.repertoire {
+  margin-top: 64px;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  padding: 42px;
+  text-align: center;
+}
+
+.repertoire h3 {
+  font-size: 2rem;
+}
+
+.repertoire>p {
+  color: var(--color-muted);
+  max-width: 620px;
+  margin: 10px auto 24px;
+}
+
+.repertoire-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.repertoire-chips li {
+  background: var(--color-blush);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: .92rem;
+  font-weight: 500;
+}

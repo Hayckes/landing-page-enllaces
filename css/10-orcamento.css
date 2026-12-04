@@ -1,0 +1,108 @@
+.quote-section {
+  background: rgba(240, 217, 221, .35);
+  overflow: hidden;
+}
+
+.quote-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.quote-section h2 {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  margin-bottom: 16px;
+}
+
+.quote-section p {
+  color: #5a4d4a;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-list a {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--color-rose);
+}
+
+form {
+  background: rgba(255, 255, 255, .85);
+  border-radius: 26px;
+  padding: 34px;
+  box-shadow: 0 30px 50px -34px rgba(38, 34, 31, .5);
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--color-rose);
+  border-color: var(--color-rose);
+}
+
+.form-status {
+  font-size: .85rem;
+  color: var(--color-muted);
+  min-height: 1.2em;
+  margin: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: .78rem;
+  color: var(--color-muted);
+}
+
+.quote-section .btn.btn-whatsapp {
+  margin: 6px 0 18px;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}

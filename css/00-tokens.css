@@ -1,0 +1,13 @@
+:root {
+  --color-paper: #f6f4f0;
+  --color-blush: #f0d9dd;
+  --color-blush-strong: #e3b9c3;
+  --color-rose: #bd7a8e;
+  --color-rose-dark: #9c5a70;
+  --color-ink: #26221f;
+  --color-muted: #6f6562;
+  --color-border: #e9d3d8;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --container-width: 1180px;
+}
