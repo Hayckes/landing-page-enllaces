@@ -18,10 +18,28 @@
     return parts[2] + "/" + parts[1] + "/" + parts[0];
   }
 
+  function phoneDigits() {
+    return fields.phone.value.replace(/\D/g, "").slice(0, 11);
+  }
+
+  function formatPhone(digits) {
+    if (digits.length <= 2) return digits ? "(" + digits : "";
+    var area = "(" + digits.slice(0, 2) + ") ";
+    var rest = digits.slice(2);
+    if (digits.length <= 6) return area + rest;
+    if (digits.length <= 10) return area + rest.slice(0, 4) + "-" + rest.slice(4);
+    return area + rest.slice(0, 1) + " " + rest.slice(1, 5) + "-" + rest.slice(5);
+  }
+
+  fields.phone.addEventListener("input", function () {
+    fields.phone.value = formatPhone(phoneDigits());
+  });
+
   function buildWhatsappMessage() {
     return [
       config.whatsappGreeting,
       "Casal: " + trimmed(fields.coupleName),
+      trimmed(fields.phone) && "Telefone: " + trimmed(fields.phone),
       trimmed(fields.formation) && "Formação: " + trimmed(fields.formation),
       trimmed(fields.venue) && "Local: " + trimmed(fields.venue),
       fields.ceremonyDate.value && "Data: " + formatDate(fields.ceremonyDate.value),
@@ -34,6 +52,7 @@
     return {
       acao: "solicitacaoSite",
       nome: trimmed(fields.coupleName),
+      telefone: trimmed(fields.phone),
       formacao: trimmed(fields.formation),
       local: trimmed(fields.venue),
       data: fields.ceremonyDate.value,
@@ -80,6 +99,12 @@
     if (!trimmed(fields.coupleName)) {
       statusMessage.textContent = "Por favor, diga o nome do casal.";
       fields.coupleName.focus();
+      return;
+    }
+
+    if (phoneDigits() && phoneDigits().length < 10) {
+      statusMessage.textContent = "Informe o telefone com DDD.";
+      fields.phone.focus();
       return;
     }
 
