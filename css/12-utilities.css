@@ -29,7 +29,7 @@
 
   .btn,
   .formation-card,
-  .gallery-grid img {
+  .carousel-page img {
     transition: none;
   }
 }

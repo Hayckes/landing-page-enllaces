@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="css/06-como-funciona.css?v=2">
     <link rel="stylesheet" href="css/07-cerimonias.css?v=2">
     <link rel="stylesheet" href="css/08-galeria.css?v=2">
+    <link rel="stylesheet" href="css/08b-carrossel.css?v=2">
     <link rel="stylesheet" href="css/09-feedbacks.css?v=2">
     <link rel="stylesheet" href="css/10-orcamento.css?v=2">
     <link rel="stylesheet" href="css/11-footer.css?v=2">
@@ -333,19 +334,64 @@
             <p class="eyebrow">Nosso trabalho</p>
             <h2 id="gallery-title">Música feita com afeto</h2>
           </div>
-          <div class="gallery-grid">
-            <figure class="reveal-on-scroll">
-              <img src="assets/img/g1.jpg" alt="Ravel ao violão durante uma cerimônia" width="1100" height="733" loading="lazy">
-            </figure>
-            <figure class="reveal-on-scroll">
-              <img src="assets/img/g3.jpg?v=3" alt="Noivos ao lado da equipe de músicos do Enllaces diante do altar" width="900" height="1200" loading="lazy">
-            </figure>
-            <figure class="reveal-on-scroll">
-              <img src="assets/img/g2.jpg" alt="Débora cantando ao microfone no ambão" width="641" height="962" loading="lazy">
-            </figure>
-            <figure class="reveal-on-scroll">
-              <img src="assets/img/g4.jpg?v=2" alt="Grupo vocal cantando durante uma celebração" width="779" height="1039" loading="lazy">
-            </figure>
+          <div class="gallery-carousel reveal-on-scroll" role="region" aria-roledescription="carrossel" aria-label="Fotos do nosso trabalho">
+            <button type="button" class="carousel-arrow carousel-arrow-prev" aria-label="Fotos anteriores">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <div class="carousel-page" role="group" aria-roledescription="slide" aria-label="Grupo 1 de 3">
+                  <figure>
+                    <img src="assets/img/g1.jpg" alt="Ravel ao violão durante uma cerimônia" width="1100" height="733" loading="lazy">
+                  </figure>
+                  <figure>
+                    <img src="assets/img/g12.jpg" alt="Débora cantando ao microfone no ambão, com um crucifixo ao fundo" width="900" height="1200" loading="lazy">
+                  </figure>
+                  <figure>
+                    <img src="assets/img/g2.jpg" alt="Débora cantando ao microfone no ambão" width="641" height="962" loading="lazy">
+                  </figure>
+                  <figure>
+                    <img src="assets/img/g4.jpg?v=2" alt="Grupo vocal cantando durante uma celebração" width="779" height="1039" loading="lazy">
+                  </figure>
+                </div>
+                <div class="carousel-page" role="group" aria-roledescription="slide" aria-label="Grupo 2 de 3">
+                  <figure>
+                    <img src="assets/img/g5.jpg" alt="Noivos ao lado de dois músicos do Enllaces em frente ao altar da igreja" width="900" height="1200" loading="lazy">
+                  </figure>
+                  <figure>
+                    <img src="assets/img/g6.jpg" alt="Noivos com a equipe de músicos do Enllaces, incluindo violinista, diante do altar" width="900" height="1200" loading="lazy">
+                  </figure>
+                  <figure>
+                    <img src="assets/img/g7.jpg" alt="Noivos sob um arco de flores brancas com dois músicos do Enllaces" width="900" height="1200" loading="lazy">
+                  </figure>
+                  <figure>
+                    <img src="assets/img/g3.jpg?v=3" alt="Noivos ao lado da equipe de músicos do Enllaces diante do altar" width="900" height="1200" loading="lazy">
+                  </figure>
+                </div>
+                <div class="carousel-page" role="group" aria-roledescription="slide" aria-label="Grupo 3 de 3">
+                  <figure>
+                    <img src="assets/img/g8.jpg" alt="Violão, voz e violino tocando em um evento sob um teto de palha" width="900" height="1200" loading="lazy">
+                  </figure>
+                  <figure>
+                    <img src="assets/img/g9.jpg" alt="Cantora de vestido azul com violinista e tecladista durante uma cerimônia" width="900" height="1200" loading="lazy">
+                  </figure>
+                  <figure>
+                    <img src="assets/img/g10.jpg" alt="Voz, violão e violino em uma cerimônia em um salão claro" width="900" height="1200" loading="lazy">
+                  </figure>
+                  <figure>
+                    <img src="assets/img/g11.jpg" alt="Voz, violão e violino ao entardecer em uma cerimônia na praia" width="900" height="1200" loading="lazy">
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="carousel-arrow carousel-arrow-next" aria-label="Próximas fotos">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot" aria-label="Ir para o grupo 1"></button>
+            <button type="button" class="carousel-dot" aria-label="Ir para o grupo 2"></button>
+            <button type="button" class="carousel-dot" aria-label="Ir para o grupo 3"></button>
           </div>
         </div>
       </section>
@@ -606,6 +652,7 @@
     <script src="js/whatsapp-links.js?v=4" defer></script>
     <script src="js/menu.js?v=4" defer></script>
     <script src="js/scroll-reveal.js?v=4" defer></script>
+    <script src="js/galeria-carrossel.js?v=4" defer></script>
     <script src="js/floating-cta.js?v=4" defer></script>
     <script src="js/footer-year.js?v=4" defer></script>
     <script src="js/contact-form.js?v=4" defer></script>
