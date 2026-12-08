@@ -121,6 +121,11 @@
   border-radius: 999px;
 }
 
+.carousel-arrow[hidden],
+.carousel-dots[hidden] {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .carousel-page {
     grid-template-columns: repeat(2, 1fr);

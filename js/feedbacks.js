@@ -68,6 +68,14 @@
     );
   }
 
+  function hideSection() {
+    var section = document.getElementById("feedbacks");
+    if (section) section.hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="#feedbacks"]'), function (link) {
+      (link.parentNode && link.parentNode.tagName === "LI" ? link.parentNode : link).hidden = true;
+    });
+  }
+
   function isValidFeedback(item) {
     return (
       item &&
@@ -91,6 +99,10 @@
     })
     .then(function (data) {
       if (!data || data.ok !== true || !Array.isArray(data.feedbacks)) return;
+      if (data.feedbacks.length === 0) {
+        hideSection();
+        return;
+      }
       var valid = data.feedbacks.filter(isValidFeedback);
       if (valid.length > 0) renderFeedbacks(valid);
     })

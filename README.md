@@ -36,6 +36,7 @@ enllaces-landing/
 │   ├── floating-cta.js      Botão flutuante
 │   ├── footer-year.js       Ano do rodapé
 │   ├── contact-form.js      Envio do formulário
+│   ├── galeria-carrossel.js Carrossel da galeria; carrega os grupos de fotos cadastrados no app
 │   ├── feedbacks.js         Carrega os feedbacks cadastrados no app
 │   └── marquee.js           Rolagem manual do carrossel de feedbacks
 ├── assets/
