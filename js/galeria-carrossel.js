@@ -11,7 +11,11 @@
   var dots = [];
   var current = 0;
   var startX = null;
+  var autoplayId = null;
+  var isOnScreen = !("IntersectionObserver" in window);
+  var isHovered = false;
 
+  var AUTOPLAY_INTERVAL_MS = 3000;
   var REQUEST_TIMEOUT_MS = 8000;
   var PRELOAD_TIMEOUT_MS = 6000;
   var PHOTOS_PER_GROUP = 4;
@@ -42,6 +46,31 @@
     });
   }
 
+  function hasKeyboardFocus() {
+    return Boolean(
+      carousel.querySelector(":focus-visible") || dotsContainer.querySelector(":focus-visible")
+    );
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function restartAutoplay() {
+    clearInterval(autoplayId);
+    autoplayId = null;
+    if (pages.length < 2 || !isOnScreen || isHovered || document.hidden) return;
+    if (hasKeyboardFocus() || prefersReducedMotion()) return;
+    autoplayId = setInterval(function () {
+      show(current === pages.length - 1 ? 0 : current + 1);
+    }, AUTOPLAY_INTERVAL_MS);
+  }
+
+  function goTo(index) {
+    show(index);
+    restartAutoplay();
+  }
+
   function start() {
     pages = Array.prototype.slice.call(track.querySelectorAll(".carousel-page"));
     dots = Array.prototype.slice.call(dotsContainer.querySelectorAll(".carousel-dot"));
@@ -49,20 +78,20 @@
     previous.hidden = !hasNavigation;
     next.hidden = !hasNavigation;
     dotsContainer.hidden = !hasNavigation;
-    show(0);
+    goTo(0);
   }
 
-  previous.addEventListener("click", function () { show(current - 1); });
-  next.addEventListener("click", function () { show(current + 1); });
+  previous.addEventListener("click", function () { goTo(current - 1); });
+  next.addEventListener("click", function () { goTo(current + 1); });
 
   dotsContainer.addEventListener("click", function (event) {
     var position = dots.indexOf(event.target);
-    if (position !== -1) show(position);
+    if (position !== -1) goTo(position);
   });
 
   carousel.addEventListener("keydown", function (event) {
-    if (event.key === "ArrowLeft") show(current - 1);
-    if (event.key === "ArrowRight") show(current + 1);
+    if (event.key === "ArrowLeft") goTo(current - 1);
+    if (event.key === "ArrowRight") goTo(current + 1);
   });
 
   carousel.addEventListener("touchstart", function (event) {
@@ -72,9 +101,34 @@
   carousel.addEventListener("touchend", function (event) {
     if (startX === null) return;
     var distance = event.changedTouches[0].clientX - startX;
-    if (Math.abs(distance) > 50) show(current + (distance < 0 ? 1 : -1));
+    if (Math.abs(distance) > 50) goTo(current + (distance < 0 ? 1 : -1));
     startX = null;
   }, { passive: true });
+
+  carousel.addEventListener("pointerenter", function (event) {
+    if (event.pointerType !== "mouse") return;
+    isHovered = true;
+    restartAutoplay();
+  });
+
+  carousel.addEventListener("pointerleave", function () {
+    isHovered = false;
+    restartAutoplay();
+  });
+
+  [carousel, dotsContainer].forEach(function (element) {
+    element.addEventListener("focusin", restartAutoplay);
+    element.addEventListener("focusout", restartAutoplay);
+  });
+
+  document.addEventListener("visibilitychange", restartAutoplay);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      isOnScreen = entries[entries.length - 1].isIntersecting;
+      restartAutoplay();
+    }, { threshold: 0.5 }).observe(carousel);
+  }
 
   start();
 
