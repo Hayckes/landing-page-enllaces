@@ -79,6 +79,15 @@
     );
   }
 
+  function hideSection() {
+    document.getElementById("feedbacks").hidden = true;
+    var links = document.querySelectorAll('a[href="#feedbacks"]');
+    Array.prototype.forEach.call(links, function (link) {
+      var item = link.closest("li");
+      (item || link).hidden = true;
+    });
+  }
+
   var controller = typeof AbortController === "function" ? new AbortController() : null;
   var timeoutId = controller ? setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS) : null;
 
@@ -91,6 +100,10 @@
     })
     .then(function (data) {
       if (!data || data.ok !== true || !Array.isArray(data.feedbacks)) return;
+      if (data.feedbacks.length === 0) {
+        hideSection();
+        return;
+      }
       var valid = data.feedbacks.filter(isValidFeedback);
       if (valid.length > 0) renderFeedbacks(valid);
     })

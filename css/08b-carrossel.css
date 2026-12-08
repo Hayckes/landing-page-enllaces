@@ -89,6 +89,11 @@
   cursor: default;
 }
 
+.carousel-arrow[hidden],
+.carousel-dots[hidden] {
+  display: none;
+}
+
 .carousel-arrow-prev {
   left: -23px;
 }
